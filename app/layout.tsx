@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
+import {
+  DEFAULT_META_DESCRIPTION,
+  SITE_NAME,
+  calculatorKeywordMap,
+} from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -9,9 +15,30 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Age & Pregnancy Calculator",
-  description:
-    "Calculate your exact age in years, months, and days, or find your pregnancy due date.",
+  metadataBase: getSiteUrl(),
+  applicationName: SITE_NAME,
+  title: {
+    default: `${SITE_NAME} | Free Age And Due Date Calculators`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_META_DESCRIPTION,
+  keywords: [...calculatorKeywordMap.home],
+  manifest: "/manifest.webmanifest",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} | Free Age And Due Date Calculators`,
+    description: DEFAULT_META_DESCRIPTION,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} | Free Age And Due Date Calculators`,
+    description: DEFAULT_META_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({
